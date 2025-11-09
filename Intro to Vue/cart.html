@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello Vue</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <style>
+        th, td {
+            width: 25%;
+            text-align: center
+        }
+    </style>
+
+</head>
+
+<body>
+
+<!-- Div with an id that allows the Vue app to find it -->
+<div id="app">
+    <!-- various HTML elements -->
+    <table>
+        <tr>
+
+            <th>Item</td>
+            <th>Unit Price</th>
+            <th>Quantity</th>
+            <th>total</th>
+
+        </tr>
+        <!-- v-model allows the webpage's input box to update the information on the backend and vice versa -->
+        <tr>
+            <td>{{ name }}</td>
+            <td>{{ unitPrice }}</td>
+            <td><input type='number' v-model="quantity"></td>
+            <td>{{ total }}</td>
+        </tr>
+
+
+
+    </table>
+
+
+
+</div>
+
+<script>
+    // establishes which functions will be used by the Vue app
+    const { createApp, ref, computed } = Vue
+// Vue content goes inside these functions
+    createApp({
+        setup() {
+            
+            // putting data within ref() allows for reactive data
+            const name = ref('Hat')
+            const quantity = ref(1)
+            const unitPrice = ref(4.99)            
+
+            // Adjusts data reactively using the computed() function
+            const total = computed( function() {
+                const totalPrice = quantity.value * unitPrice.value
+                const formattedPrice = totalPrice.toFixed(2)
+                return formattedPrice
+            })
+            
+            // returns all needed variables and functions to div with id=app
+            return {
+                name,
+                quantity,
+                unitPrice,
+                total,
+
+
+            }
+        }
+        // mount tells the app which div to return it's data too
+    }).mount('#app')
+
+</script>
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>

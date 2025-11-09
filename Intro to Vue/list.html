@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello Vue To Do List</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+</head>
+
+<body>
+    
+<div id="app">
+
+    <h1>Task List</h1>
+    
+    <h2>Enter new task</h2>
+
+    <label>Please enter your to-do task</label>
+    <input v-model="newTask">
+    <br>
+    <button v-on:click="addTask">Add Task</button>
+
+    <!-- Uses v-for to iterate through taskList and create an li element for each item in the list -->
+    <ul>
+        <li v-for="task in taskList">
+            {{ task }}
+        </li>
+    </ul>
+
+</div>
+
+<script>
+
+    const { createApp, ref } = Vue
+
+    createApp({
+        setup() {
+            // list containing tasks as strings
+            const taskList = ref([ 'Water plants', 'Pay cellphone bill', 'Wash floor', 'Pay taxes'])
+            // place holder for new task input box. uses v-model to automatically update when input is entered
+            const newTask = ref('')
+
+            // a function that checks if newTask has a value. If it does, it pushes the value to taskList and resets the value of newTask.
+            function addTask() {
+                // add the newTask to the taskList
+                if (newTask.value) {
+                taskList.value.push(newTask.value)
+                newTask.value = ''
+                } else {
+                    
+                }
+            }
+
+            return {
+                taskList,
+                newTask,
+                addTask
+
+            }
+        }
+    }).mount('#app')
+
+</script>
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>

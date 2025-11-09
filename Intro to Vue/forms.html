@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello Vue</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+</head>
+
+<body>
+
+<!-- Div with an id that allows the Vue app to find it -->
+<div id="app">
+
+    <!-- various HTML elements -->
+    <h1>Enter your name</h1>
+
+    <!-- v-model allows the webpage's input box to update the information on the backend and vice versa -->
+    <label>Please enter you name</label>
+    <input v-model="name">
+
+    <!-- v-if and v-else allow for conditional logic within the HTML itself, hiding and revealing the elements based on the conditions -->
+    <p v-if="name">Thanks, your name is {{ name }}</p>
+    <p v-else>Awaiting user input</p>
+
+    <!-- v-on allows Vue to listen for a certain event, click in this case, and call a function when it occurs -->
+    <button v-on:click="clearName">Clear Name</button>
+
+</div>
+
+<script>
+    // establishes which functions will be used by the Vue app
+    const { createApp, ref } = Vue
+    // Vue content goes inside these functions
+    createApp({
+        setup() {
+        
+            // putting data within ref() allows for reactive data
+            const name = ref('') // empty string
+            
+            // a function called when the Clear Name button is clicked
+            function clearName() {
+                name.value = ''
+            }
+
+            // returns all needed variables and functions to div with id=app
+            return {
+                name,
+                clearName,
+
+
+            }
+        }
+        // mount tells the app which div to return it's data too
+    }).mount('#app')
+
+</script>
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>

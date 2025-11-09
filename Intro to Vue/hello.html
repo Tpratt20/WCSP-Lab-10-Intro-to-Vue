@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello Vue</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+</head>
+<body>
+  
+    <div id="app">
+
+        <!-- Vue template. Vue will manage all the HTML here -->
+
+        <h1>Hello Vue!</h1>
+
+        <p>{{ messageWithExclamationPoints }}</p>
+
+        <button v-on:click="addExclamationPoints">Add Exclamation Points</button>
+
+        <button v-on:click="clearExclamationPoints">Clear</button>
+
+
+
+    </div>
+    
+<script>
+    // set up vue app
+
+    const { createApp, ref, computed } = Vue
+
+    createApp({
+        setup() {
+            // define things the Vue app needs here.
+
+            const message = ref('Hi!')
+            
+            const numberOfExclamationPoints = ref(1)
+
+            //  Function that's called when the Add Exclamation Points button is clicked. Checks if there are less than 10 exclamations points. If so it adds another, otherwise it gives and alert error
+            function addExclamationPoints() {
+                if (numberOfExclamationPoints.value < 10) {
+                
+                numberOfExclamationPoints.value ++
+                
+            } else {
+                alert('No more exclamation points!')
+            }
+            }
+            // function that's called when the Clear button is clicked. Resets the the value of the exclamation point variable
+            function clearExclamationPoints() {
+                numberOfExclamationPoints.value = 1
+                
+            }
+
+            // A variable that uses the computed function to automatically update the reactive message to have a number of exclamation points equal to the value of numberOfExclamationPoints.value
+            const messageWithExclamationPoints = computed( function() {
+                let computedMessage = message.value
+                // add ! based on numberOfExclamationPoints
+                for (let x = 0; x < numberOfExclamationPoints.value; x++) {
+                    computedMessage = computedMessage + '!'
+                }
+                return computedMessage
+            })
+
+            return {
+                message,
+                numberOfExclamationPoints,
+                addExclamationPoints,
+                clearExclamationPoints,
+                messageWithExclamationPoints
+            }
+        }
+    }).mount('#app')
+
+
+
+
+</script>
+
+
+</body>
+</html>

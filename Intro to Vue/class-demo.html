@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class Demo</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+</head>
+
+<body>
+    
+<div id="app">
+
+
+
+    <label>Enter an item to add to the list</label>
+    <input v-model="newItem">
+    <button v-on:click="addItem">Add Item</button>
+
+    <button v-on:click="showList">Show List</button>
+    <ul v-if="show">
+        <li v-for="item in itemList">
+            {{ item }}
+        </li>
+    </ul>
+    <p v-else>The list is hidden</p>
+
+</div>
+
+<script>
+
+    const { createApp, ref } = Vue
+
+    createApp({
+        setup() {
+            
+            const newItem = ref('')
+            const itemList = ref([])
+            
+            function addItem() {
+                if (newItem.value) {
+                    itemList.value.push(newItem.value)
+                    newItem.value = ''
+                } else {
+
+                }
+            }
+
+            let show = ref(false)
+            function showList() {
+                if (show.value === false) {
+                 show.value = true
+                } else {show.value = false}
+            }
+
+            return {
+                newItem,
+                itemList,
+                show,
+                addItem,
+                showList,
+
+            }
+        }
+    }).mount('#app')
+
+</script>
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
